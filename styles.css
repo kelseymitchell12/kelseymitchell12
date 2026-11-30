@@ -59,3 +59,10 @@ figcaption{max-width:100%}
 blockquote{text-align:center;padding-inline:1rem}
 blockquote p{font-size:clamp(1.4rem,3vw,3rem);line-height:1.3}
 @media (max-width:800px){.about,.contact,.split{grid-template-columns:minmax(0,1fr)}.role{text-align:left}}
+
+/* keep large images from widening columns and pushing text off the page */
+.about,.contact,.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{grid-template-columns:minmax(0,1fr)}
+.about>*,.contact>*,.split>*,.panel>*,.study>*,figure>*,.preview>*,.cards>*{min-width:0}
+.split>img,figure>img,.preview>img{width:100%;height:auto}
+@media (max-width:800px){.about,.contact,.split{grid-template-columns:minmax(0,1fr)}}
